@@ -252,22 +252,22 @@ else:
     st.markdown("### Model assumptions & equations")
     st.markdown("This application is an educational steady-state performance calculator. It is not connected to a physical turbine, weather station or SCADA system.")
     with st.expander("Wind power available",expanded=True):
-        st.latex(r"P_{wind}=\\frac{1}{2}\\rho A V^3")
+        st.latex(r"P_{wind}=\frac{1}{2}\rho A V^3")
         st.write("ρ is air density, A is rotor swept area and V is wind speed.")
     with st.expander("Rotor swept area"):
-        st.latex(r"A=\\pi R^2")
+        st.latex(r"A=\pi R^2")
         st.write("R is the rotor radius.")
     with st.expander("Betz limit"):
-        st.latex(r"C_{p,max}=\\frac{16}{27}\\approx 0.593")
+        st.latex(r"C_{p,max}=\frac{16}{27}\\approx 0.593")
         st.write("An ideal actuator-disk turbine cannot extract more than approximately 59.3% of the kinetic power in an unbounded wind stream.")
     with st.expander("Turbine power"):
         st.latex(r"P_t=C_p P_{wind}")
         st.write("Cp is the selected power coefficient and is constrained to the theoretical Betz limit.")
     with st.expander("Tip-speed ratio and rotor speed"):
-        st.latex(r"\\lambda=\\frac{\\omega R}{V},\\qquad RPM=\\frac{\\omega 60}{2\\pi}")
+        st.latex(r"\lambda=\frac{\omega R}{V},\\qquad RPM=\frac{\omega 60}{2\pi}")
         st.write("The tip-speed ratio relates blade-tip speed to incoming wind speed.")
     with st.expander("Shaft torque"):
-        st.latex(r"T=\\frac{P_t}{\\omega}")
+        st.latex(r"T=\frac{P_t}{\omega}")
         st.write("Torque is calculated from shaft power divided by angular velocity.")
     st.warning("Limitations: constant Cp, uniform steady wind, constant air density, no blade-element momentum solver, no wake model, no turbulence, no generator / drivetrain efficiency and no structural-load calculation. Do not use these estimates for certified design or operational decisions.")
 
