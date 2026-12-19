@@ -59,7 +59,7 @@ hr { border-color:#24384b; }
 footer { visibility:hidden; }
 .turbine-wrap { background:radial-gradient(circle at 50% 47%,#1c3d50 0%,#102538 42%,#0e1d2b 74%); border:1px solid #29465c; border-radius:16px; min-height:300px; display:flex; align-items:center; justify-content:center; overflow:hidden; }
 .turbine-svg { width:100%; max-width:390px; height:auto; }
-.rotor { transform-origin:200px 96px; animation:spin 7s linear infinite; }
+.rotor { transform-origin:200px 96px; }
 @keyframes spin { to { transform:rotate(360deg); } }
 .turbine-caption { color:#91a8ba; font:10px 'DM Mono',monospace; letter-spacing:.1em; text-align:center; padding:0 0 14px; }
 div[data-testid="stDataFrame"] { border:1px solid #294157; border-radius:10px; }
@@ -95,7 +95,7 @@ with st.sidebar:
     page = st.radio("Workspace", ["Operations overview", "Performance analysis", "Design explorer", "Model notes"], label_visibility="collapsed")
     st.markdown("---")
     st.markdown('<div class="section-kicker">01 / Environment</div>', unsafe_allow_html=True)
-    wind_speed = st.slider("Wind speed · m/s", 1.0, 25.0, 8.0, 0.5)
+    wind_speed = st.slider("Wind speed · m/s", 0.0, 25.0, 8.0, 0.5)
     air_density = st.slider("Air density · kg/m³", 0.80, 1.50, 1.225, 0.025)
     st.markdown('<div class="section-kicker">02 / Rotor geometry</div>', unsafe_allow_html=True)
     rotor_radius = st.slider("Rotor radius · m", 0.5, 10.0, 2.0, 0.5)
@@ -114,6 +114,8 @@ turbine_power = cp * wind_power
 extraction_efficiency = cp / 0.593 * 100
 omega = tsr * wind_speed / rotor_radius
 rpm = omega * 60 / (2 * np.pi)
+rotor_animation_duration = min(max(60.0 / rpm, 0.35), 12.0) if rpm > 0 else None
+rotor_style = f"animation:spin {rotor_animation_duration:.3f}s linear infinite;" if rotor_animation_duration is not None else "animation:none;"
 torque = turbine_power / omega if omega > 0 else 0.0
 tip_speed = tsr * wind_speed
 power_kw = turbine_power / 1000
@@ -151,7 +153,7 @@ if page == "Operations overview":
         <circle cx="200" cy="96" r="83" fill="none" stroke="#3b7184" stroke-dasharray="3 7" opacity=".55"/>
         <path d="M190 105 L165 310 L235 310 L210 105Z" fill="url(#tower)" opacity=".95"/>
         <path d="M200 108 L200 310" stroke="#eff8fb" stroke-opacity=".35" stroke-width="2"/>
-        <g class="rotor"><circle cx="200" cy="96" r="12" fill="#dcebf0" stroke="#47d7e8" stroke-width="3"/>
+        <g class="rotor" style="{rotor_style}"><circle cx="200" cy="96" r="12" fill="#dcebf0" stroke="#47d7e8" stroke-width="3"/>
         <path d="M198 86 Q184 42 197 8 Q204 -1 207 13 L205 87Z" fill="url(#blade)" stroke="#c4dce5"/>
         <path d="M210 98 Q252 80 284 101 Q293 108 279 113 L211 106Z" fill="url(#blade)" stroke="#c4dce5"/>
         <path d="M194 105 Q181 148 151 169 Q139 176 142 161 L190 99Z" fill="url(#blade)" stroke="#c4dce5"/>
@@ -160,7 +162,7 @@ if page == "Operations overview":
         <g fill="#72dbe5" font-family="monospace" font-size="9"><text x="18" y="28">ROTOR Ø {2*rotor_radius:.1f} m</text><text x="18" y="44">BLADES {blade_count}</text><text x="286" y="28">RPM {rpm:.0f}</text><text x="286" y="44">TSR {tsr:.1f}</text></g>
         <path d="M24 235 Q55 218 84 235 T144 235" stroke="#47d7e8" stroke-width="1.5" fill="none" opacity=".45"/>
         <path d="M252 235 Q282 218 311 235 T372 235" stroke="#47d7e8" stroke-width="1.5" fill="none" opacity=".45"/>
-        </svg></div><div class="turbine-caption">CONCEPTUAL DIGITAL TWIN · ROTOR ANIMATION IS VISUAL ONLY</div>
+        </svg></div><div class="turbine-caption">CONCEPTUAL DIGITAL TWIN · ROTOR ANIMATION SCALED TO CALCULATED RPM</div>
         """
         st.markdown(turbine_svg, unsafe_allow_html=True)
         st.markdown(f'<div class="small-note" style="text-align:center">OPERATING STATE: <span style="color:{state_color};font-weight:700">{operating_state}</span></div>', unsafe_allow_html=True)
